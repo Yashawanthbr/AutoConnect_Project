@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoConnect | Netlify-Ready Car Marketplace</title>
+    <meta name="description" content="AutoConnect is a production-ready static used-car marketplace for Netlify with responsive browsing, compare tools, local buyer profiles, and seller submission forms.">
+    <meta name="theme-color" content="#0f6c8d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page="home">
+    <div data-app-header></div>
+    <div class="container flash-stack" data-flash-stack hidden></div>
+
+    <main class="page-main">
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Curated digital showroom</p>
+                    <h1>Find a car that feels premium before you even book the first call.</h1>
+                    <p class="hero-text">AutoConnect now feels like a modern automotive boutique, with sharper layouts, richer browsing, real photography, and responsive flows that stay polished on both desktop and mobile.</p>
+
+                    <div class="card-actions wrap hero-actions">
+                        <a href="/sell/" class="button">Sell your car</a>
+                        <a href="/compare/" class="button ghost">Compare premium picks</a>
+                    </div>
+
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <strong data-stat-live>0</strong>
+                            <span>Live listings</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong data-stat-sellers>0</strong>
+                            <span>Trusted sellers</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong data-stat-sold>0</strong>
+                            <span>Cars sold</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong data-stat-categories>0</strong>
+                            <span>Categories</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="surface-panel search-panel">
+                    <div class="section-heading">
+                        <h2>Refine your shortlist</h2>
+                        <p>Search by model, brand, fuel type, category, and city. The experience is tuned to feel fast, clear, and visually grounded.</p>
+                    </div>
+
+                    <form class="search-form" data-search-form method="get" action="/">
+                        <div class="search-row">
+                            <div class="input-shell">
+                                <input type="text" name="q" placeholder="Search by model, brand, location, or keyword">
+                                <button type="button" class="icon-button" title="Voice search" data-voice-search>Mic</button>
+                            </div>
+                            <button type="submit" class="button">Search inventory</button>
+                        </div>
+
+                        <div class="filter-grid">
+                            <div class="field">
+                                <label for="category">Category</label>
+                                <select id="category" name="category"></select>
+                            </div>
+                            <div class="field">
+                                <label for="brand">Brand</label>
+                                <select id="brand" name="brand"></select>
+                            </div>
+                            <div class="field">
+                                <label for="fuel">Fuel type</label>
+                                <select id="fuel" name="fuel"></select>
+                            </div>
+                            <div class="field">
+                                <label for="city">City</label>
+                                <input id="city" type="text" name="city" list="marketplace-cities" placeholder="Choose a city">
+                                <datalist id="marketplace-cities" data-city-options></datalist>
+                            </div>
+                            <div class="field">
+                                <label for="sort">Sort by</label>
+                                <select id="sort" name="sort">
+                                    <option value="featured">Featured</option>
+                                    <option value="newest">Newest</option>
+                                    <option value="price-low">Price: Low to high</option>
+                                    <option value="price-high">Price: High to low</option>
+                                    <option value="rating">Top rated</option>
+                                    <option value="mileage">Lowest mileage</option>
+                                </select>
+                            </div>
+                            <div class="field action-field">
+                                <label>&nbsp;</label>
+                                <button type="button" class="button ghost" data-clear-search>Reset filters</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <form class="inline-form" data-location-form>
+                        <label for="location">Saved browsing location</label>
+                        <div class="search-row">
+                            <input id="location" type="text" name="location" list="location-cities" placeholder="Store your city on this device">
+                            <button type="submit" class="button secondary">Save location</button>
+                        </div>
+                        <datalist id="location-cities" data-city-options></datalist>
+                    </form>
+                </div>
+            </div>
+
+            <div class="container hero-showcase surface-panel">
+                <div class="hero-showcase-card">
+                    <div class="hero-showcase-media">
+                        <img src="/assets/media/luxury-blue.jpg" alt="Featured car" data-hero-image>
+                    </div>
+                    <div class="hero-showcase-copy">
+                        <p class="eyebrow">Editor spotlight</p>
+                        <h2 data-hero-title>Flagship listing</h2>
+                        <p class="hero-text" data-hero-copy>Detailed inspection notes, premium presentation, and an experience designed to move buyers from curiosity to confidence.</p>
+                        <div class="detail-list spotlight-tags" data-hero-tags></div>
+                        <div class="hero-showcase-footer">
+                            <div>
+                                <span class="muted">Featured price</span>
+                                <p class="price-tag large" data-hero-price>INR 0</p>
+                            </div>
+                            <a href="/" class="button" data-hero-link>Explore featured car</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section-block">
+            <div class="section-heading split">
+                <div>
+                    <p class="eyebrow">Approved catalogue</p>
+                    <h2>Browse the current showroom</h2>
+                </div>
+                <p class="section-text" data-result-summary>Curated cars matched your search.</p>
+            </div>
+
+            <div class="active-filters" data-active-filters></div>
+            <div class="listing-grid" data-listing-grid></div>
+        </section>
+
+        <section class="container split-grid section-block">
+            <div class="surface-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">Buying tracks</p>
+                    <h2>Collections for faster decisions</h2>
+                </div>
+                <div class="metrics-grid" data-collections-grid></div>
+            </div>
+
+            <div class="surface-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">Why this build works on Netlify</p>
+                    <h2>Static-first but still useful</h2>
+                </div>
+                <ul class="stack-column plain-list" data-benefits-list></ul>
+            </div>
+        </section>
+    </main>
+
+    <div class="sticky-compare" data-compare-dock>
+        <div>
+            <strong data-compare-count>0</strong>
+            <span data-compare-summary>Pick cars from the catalogue to compare them side by side.</span>
+        </div>
+        <button type="button" class="button" data-open-compare>Compare selected</button>
+    </div>
+
+    <div data-app-footer></div>
+    <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>AutoConnect</title>
+  <defs>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f6c8d" />
+      <stop offset="100%" stop-color="#d96b2b" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#brand)" />
+  <path d="M32 14 48 50H40.8L37.4 42H26.6L23.2 50H16L32 14Zm2.7 22-2.7-6.5L29.3 36Z" fill="#fffdf8" />
+</svg>

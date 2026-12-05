@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Car | AutoConnect</title>
+    <meta name="description" content="Save local listing drafts and submit your car listing through a Netlify form from a mobile-friendly seller flow.">
+    <meta name="theme-color" content="#0f6c8d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page="sell">
+    <div data-app-header></div>
+    <div class="container flash-stack" data-flash-stack hidden></div>
+
+    <main class="page-main">
+        <section class="container section-block narrow">
+            <div class="section-heading split">
+                <div>
+                    <p class="eyebrow">Seller onboarding</p>
+                    <h1>List a car for review</h1>
+                </div>
+                <a href="/dashboard/" class="button ghost">Open dashboard</a>
+            </div>
+
+            <form
+                name="seller-listing"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                action="/success/"
+                class="surface-panel form-stack"
+                data-sell-form
+            >
+                <input type="hidden" name="form-name" value="seller-listing">
+                <input type="hidden" name="draftId" value="">
+                <p class="hidden-field">
+                    <label>Do not fill this field if you are human <input name="bot-field"></label>
+                </p>
+
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="sellerName">Seller name</label>
+                        <input id="sellerName" type="text" name="sellerName" required>
+                    </div>
+                    <div class="field">
+                        <label for="sellerEmail">Seller email</label>
+                        <input id="sellerEmail" type="email" name="sellerEmail" required>
+                    </div>
+                    <div class="field">
+                        <label for="sellerPhone">Phone</label>
+                        <input id="sellerPhone" type="tel" name="sellerPhone" required>
+                    </div>
+                    <div class="field">
+                        <label for="role">Role</label>
+                        <select id="role" name="role">
+                            <option value="Seller">Individual seller</option>
+                            <option value="Dealer">Dealer</option>
+                            <option value="Broker">Broker</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="listingCity">City</label>
+                        <input id="listingCity" type="text" name="city" list="seller-city-options" required>
+                        <datalist id="seller-city-options" data-city-options></datalist>
+                    </div>
+                    <div class="field">
+                        <label for="carName">Car name</label>
+                        <input id="carName" type="text" name="carName" placeholder="Example: Hyundai Elantra Signature" required>
+                    </div>
+                    <div class="field">
+                        <label for="brandName">Brand</label>
+                        <input id="brandName" type="text" name="brand" required>
+                    </div>
+                    <div class="field">
+                        <label for="categoryName">Category</label>
+                        <select id="categoryName" name="category" required>
+                            <option value="">Choose category</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="SUV">SUV</option>
+                            <option value="EV">EV</option>
+                            <option value="Hatchback">Hatchback</option>
+                            <option value="MPV">MPV</option>
+                            <option value="Luxury">Luxury</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="modelYear">Model year</label>
+                        <input id="modelYear" type="number" name="modelYear" min="2010" max="2030" required>
+                    </div>
+                    <div class="field">
+                        <label for="price">Expected price</label>
+                        <input id="price" type="number" name="price" min="0" required>
+                    </div>
+                    <div class="field">
+                        <label for="mileage">Mileage in km</label>
+                        <input id="mileage" type="number" name="mileage" min="0" required>
+                    </div>
+                    <div class="field">
+                        <label for="fuelType">Fuel type</label>
+                        <select id="fuelType" name="fuel" required>
+                            <option value="">Choose fuel</option>
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Electric">Electric</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="transmission">Transmission</label>
+                        <select id="transmission" name="transmission" required>
+                            <option value="">Choose transmission</option>
+                            <option value="Manual">Manual</option>
+                            <option value="Automatic">Automatic</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="imageUrl">Primary image URL</label>
+                        <input id="imageUrl" type="url" name="imageUrl" placeholder="https://example.com/car.jpg">
+                    </div>
+                    <div class="field">
+                        <label for="urgency">How soon do you want to sell?</label>
+                        <select id="urgency" name="urgency">
+                            <option value="This month">This month</option>
+                            <option value="Within 60 days">Within 60 days</option>
+                            <option value="Just exploring">Just exploring</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" placeholder="Share ownership history, key features, service records, inspection notes, and anything a buyer should know." required></textarea>
+                    </div>
+                </div>
+
+                <div class="card-actions wrap">
+                    <button type="button" class="button secondary" data-save-draft>Save draft locally</button>
+                    <button type="submit" class="button">Submit to marketplace team</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="container section-block">
+            <div class="section-heading">
+                <p class="eyebrow">Draft workspace</p>
+                <h2>Your saved seller drafts</h2>
+                <p>Drafts stay in the current browser so you can revisit them before you submit the Netlify form.</p>
+            </div>
+            <div class="inventory-list" data-draft-list></div>
+        </section>
+    </main>
+
+    <div data-app-footer></div>
+    <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

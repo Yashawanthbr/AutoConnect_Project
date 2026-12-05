@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Setup | AutoConnect</title>
+    <meta name="description" content="Set up a local buyer or seller workspace profile that pre-fills forms and personalizes the static AutoConnect experience.">
+    <meta name="theme-color" content="#0f6c8d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page="login">
+    <div data-app-header></div>
+    <div class="container flash-stack" data-flash-stack hidden></div>
+
+    <main class="page-main">
+        <section class="container auth-shell">
+            <div class="auth-hero">
+                <p class="eyebrow">Workspace profile</p>
+                <h1>Save your buyer or seller setup in this browser.</h1>
+                <p>This Netlify build does not depend on a server-side login. Instead, it stores your profile locally so car inquiries, seller forms, location preferences, and dashboard summaries feel personalized.</p>
+                <div data-profile-state></div>
+            </div>
+
+            <div class="surface-panel auth-card">
+                <div class="section-heading">
+                    <h2>Profile details</h2>
+                    <p>Use real contact details if you want them to pre-fill your inquiry and seller forms.</p>
+                </div>
+
+                <form class="form-stack" data-profile-form>
+                    <div class="field">
+                        <label for="profileName">Full name</label>
+                        <input id="profileName" type="text" name="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="profileEmail">Email</label>
+                        <input id="profileEmail" type="email" name="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="profilePhone">Phone</label>
+                        <input id="profilePhone" type="tel" name="phone" required>
+                    </div>
+                    <div class="field">
+                        <label for="profileCity">City</label>
+                        <input id="profileCity" type="text" name="city" list="profile-cities" required>
+                        <datalist id="profile-cities" data-city-options></datalist>
+                    </div>
+                    <div class="field">
+                        <label for="buyerType">Primary role</label>
+                        <select id="buyerType" name="buyerType">
+                            <option value="Buyer">Buyer</option>
+                            <option value="Seller">Seller</option>
+                            <option value="Dealer">Dealer</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="profileBudget">Budget or target range</label>
+                        <input id="profileBudget" type="text" name="budget" placeholder="Example: 15L to 20L">
+                    </div>
+
+                    <div class="card-actions wrap">
+                        <button type="submit" class="button">Save workspace</button>
+                        <button type="button" class="button ghost" data-clear-profile>Clear local profile</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div data-app-footer></div>
+    <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

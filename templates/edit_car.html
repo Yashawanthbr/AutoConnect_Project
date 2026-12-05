@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Car - AutoDeal</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; margin: 0; padding: 40px 20px; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #2c3e50; }
+        input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 1em; }
+        .btn-submit { width: 100%; background: #f1c40f; color: #333; padding: 12px; border: none; border-radius: 5px; font-size: 1.2em; font-weight: bold; cursor: pointer; transition: background 0.3s; margin-top: 10px; }
+        .btn-submit:hover { background: #f39c12; }
+        .btn-cancel { display: block; text-align: center; margin-top: 15px; color: #7f8c8d; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✏️ Edit {{ car.name }}</h1>
+        
+        <form method="POST" action="{% url 'edit_car' car.id %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label>Car Model / Name</label>
+                <input type="text" name="name" value="{{ car.name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" name="price" value="{{ car.price }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Color</label>
+                <input type="text" name="color" value="{{ car.color }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fuel Type</label>
+                <input type="text" name="fuel_type" value="{{ car.fuel_type }}" required>
+            </div>
+            
+            <label style="font-weight: bold; display: block; margin-top: 15px;">Chassis Number</label>
+        <input type="text" name="chassis_number" value="{{ car.chassis_number }}" style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 10px;">
+
+        <label style="font-weight: bold; display: block; margin-top: 10px;">Registration Number</label>
+        <input type="text" name="registration_number" value="{{ car.registration_number }}" style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 10px;">
+
+        <label style="font-weight: bold; display: block; margin-top: 10px;">Purchase Date</label>
+        <input type="date" name="purchase_date" value="{{ car.purchase_date|date:'Y-m-d' }}" style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 10px;">
+
+        <label style="font-weight: bold; display: block; margin-top: 10px;">Kilometers Driven</label>
+        <input type="number" name="kms_driven" value="{{ car.kms_driven }}" style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 10px;">
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" rows="4" required>{{ car.description }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Update Car Image (Optional)</label>
+                <p style="font-size: 0.9em; color: #7f8c8d; margin-top: 0;">Leave blank to keep the current image.</p>
+                <input type="file" name="image" accept="image/*">
+            </div>
+
+            <div style="background: #fdfefe; padding: 20px; border: 1px solid #dcdde1; border-radius: 10px; margin-top: 20px;">
+    <h4 style="margin-top: 0; color: #2f3640;">🔄 Update Extra Photos (Optional)</h4>
+    <p style="font-size: 0.85em; color: #7f8c8d; margin-bottom: 15px;">Leave blank to keep your current photos.</p>
+
+    <label style="font-weight: bold; display: block;">Side View</label>
+    {% if car.image2 %}
+        <p style="font-size: 0.8em; color: #27ae60;">Current: {{ car.image2.name|truncatechars:20 }}</p>
+    {% endif %}
+    <input type="file" name="image2" accept="image/*" style="width: 100%; margin-bottom: 15px;">
+
+    <label style="font-weight: bold; display: block;">Rear View</label>
+    {% if car.image3 %}
+        <p style="font-size: 0.8em; color: #27ae60;">Current: {{ car.image3.name|truncatechars:20 }}</p>
+    {% endif %}
+    <input type="file" name="image3" accept="image/*" style="width: 100%; margin-bottom: 15px;">
+
+    <label style="font-weight: bold; display: block;">Interior</label>
+    {% if car.image4 %}
+        <p style="font-size: 0.8em; color: #27ae60;">Current: {{ car.image4.name|truncatechars:20 }}</p>
+    {% endif %}
+    <input type="file" name="image4" accept="image/*" style="width: 100%; margin-bottom: 15px;">
+
+    <label style="font-weight: bold; display: block;">Engine/Dash</label>
+    {% if car.image5 %}
+        <p style="font-size: 0.8em; color: #27ae60;">Current: {{ car.image5.name|truncatechars:20 }}</p>
+    {% endif %}
+    <input type="file" name="image5" accept="image/*" style="width: 100%;">
+</div>
+
+            <button type="submit" class="btn-submit">💾 Save Changes</button>
+            <a href="{% url 'dashboard' %}" class="btn-cancel">Cancel and Go Back</a>
+        </form>
+    </div>
+
+</body>
+</html>

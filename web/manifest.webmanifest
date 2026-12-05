@@ -1,0 +1,17 @@
+{
+  "name": "AutoConnect",
+  "short_name": "AutoConnect",
+  "description": "Netlify-ready used-car marketplace with local compare, shortlist, and seller draft workflows.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f1e8",
+  "theme_color": "#0f6c8d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

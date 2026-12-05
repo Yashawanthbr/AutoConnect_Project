@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Detail | AutoConnect</title>
+    <meta name="description" content="Inspect a car listing, estimate EMI, save it to your shortlist, and send a buyer inquiry through Netlify Forms.">
+    <meta name="theme-color" content="#0f6c8d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page="car">
+    <div data-app-header></div>
+    <div class="container flash-stack" data-flash-stack hidden></div>
+
+    <main class="page-main">
+        <section class="container section-block" data-car-empty hidden>
+            <div class="empty-state">
+                <h1>We could not find that car</h1>
+                <p>The listing may have been removed from the sample catalogue. Return to the marketplace to choose another vehicle.</p>
+                <a href="/" class="button">Back to marketplace</a>
+            </div>
+        </section>
+
+        <div data-car-shell hidden>
+            <section class="container section-block">
+                <div class="detail-grid">
+                    <div class="surface-panel gallery-panel">
+                        <div class="main-visual">
+                            <img src="/assets/media/hero-suv.webp" alt="Selected car" data-featured-image>
+                        </div>
+                        <div class="thumbnail-strip" data-gallery-thumbs></div>
+                    </div>
+
+                    <aside class="surface-panel summary-panel">
+                        <div class="summary-head">
+                            <div>
+                                <p class="eyebrow" data-car-category></p>
+                                <h1 data-car-name></h1>
+                            </div>
+                            <span data-car-status></span>
+                        </div>
+
+                        <p class="price-tag large" data-car-price></p>
+                        <p class="summary-copy" data-car-summary></p>
+
+                        <div class="detail-list" data-feature-list></div>
+                        <div class="spec-grid" data-car-specs></div>
+
+                        <div class="card-actions wrap">
+                            <button type="button" class="button ghost" data-car-wishlist>Save to shortlist</button>
+                            <button type="button" class="button secondary" data-car-compare>Add to compare</button>
+                            <a href="/" class="button ghost">Back to marketplace</a>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="container split-grid section-block">
+                <div class="surface-panel">
+                    <div class="section-heading">
+                        <p class="eyebrow">Seller profile</p>
+                        <h2>Talk to the seller with context</h2>
+                        <p>Buyer-facing trust cues and inspection highlights stay visible even in a static deployment.</p>
+                    </div>
+
+                    <div class="mini-card accent">
+                        <span data-seller-name></span>
+                        <strong data-seller-title></strong>
+                        <p class="muted" data-seller-response></p>
+                        <p class="muted" data-seller-rating></p>
+                    </div>
+                </div>
+
+                <div class="surface-panel">
+                    <div class="section-heading">
+                        <p class="eyebrow">Buyer inquiry</p>
+                        <h2>Send a real request</h2>
+                        <p>This form is detected by Netlify at deploy time and also saved locally into your AutoConnect dashboard.</p>
+                    </div>
+
+                    <form
+                        name="lead-request"
+                        method="POST"
+                        data-netlify="true"
+                        netlify-honeypot="bot-field"
+                        action="/success/"
+                        class="form-stack"
+                        data-inquiry-form
+                    >
+                        <input type="hidden" name="form-name" value="lead-request">
+                        <input type="hidden" name="carId" value="">
+                        <input type="hidden" name="carName" value="">
+                        <p class="hidden-field">
+                            <label>Do not fill this field if you are human <input name="bot-field"></label>
+                        </p>
+
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="buyerName">Name</label>
+                                <input id="buyerName" type="text" name="buyerName" required>
+                            </div>
+                            <div class="field">
+                                <label for="buyerEmail">Email</label>
+                                <input id="buyerEmail" type="email" name="buyerEmail" required>
+                            </div>
+                            <div class="field">
+                                <label for="buyerPhone">Phone</label>
+                                <input id="buyerPhone" type="tel" name="buyerPhone" required>
+                            </div>
+                            <div class="field">
+                                <label for="buyerCity">City</label>
+                                <input id="buyerCity" type="text" name="buyerCity" list="buyer-city-options" required>
+                                <datalist id="buyer-city-options" data-city-options></datalist>
+                            </div>
+                            <div class="field full">
+                                <label for="budget">Budget</label>
+                                <input id="budget" type="text" name="budget" placeholder="Example: 20L to 24L">
+                            </div>
+                            <div class="field full">
+                                <label for="note">What would you like to know?</label>
+                                <textarea id="note" name="note" placeholder="Ask about documents, battery health, viewing slot, service records, or negotiation."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="button full">Submit inquiry</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="container split-grid section-block">
+                <div class="surface-panel">
+                    <div class="section-heading">
+                        <p class="eyebrow">EMI estimate</p>
+                        <h2>Plan the monthly payment</h2>
+                    </div>
+
+                    <div class="form-stack">
+                        <div class="field">
+                            <label for="loanAmount">Loan amount</label>
+                            <input id="loanAmount" type="number" data-emi-loan>
+                        </div>
+                        <div class="field">
+                            <label for="interestRate">Interest rate</label>
+                            <input id="interestRate" type="number" step="0.1" value="9.5" data-emi-rate>
+                        </div>
+                        <div class="field">
+                            <label for="tenure">Tenure in years</label>
+                            <input id="tenure" type="range" min="1" max="7" value="5" data-emi-tenure>
+                            <p class="muted">Selected tenure: <strong data-emi-tenure-label>5 years</strong></p>
+                        </div>
+                        <div class="mini-card accent">
+                            <span>Estimated monthly EMI</span>
+                            <strong>INR <span data-emi-result>0</span></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="surface-panel">
+                    <div class="section-heading">
+                        <p class="eyebrow">Buyer reviews</p>
+                        <h2>What previous buyers liked</h2>
+                    </div>
+                    <div class="review-list" data-review-list></div>
+                </div>
+            </section>
+
+            <section class="container section-block">
+                <div class="section-heading">
+                    <p class="eyebrow">Similar options</p>
+                    <h2>Keep the shortlist moving</h2>
+                </div>
+                <div class="listing-grid compact-grid" data-related-grid></div>
+            </section>
+        </div>
+    </main>
+
+    <div data-app-footer></div>
+    <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

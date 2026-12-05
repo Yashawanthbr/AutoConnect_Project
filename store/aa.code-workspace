@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "../car_dealership_management"
+		},
+		{
+			"path": "../car_images"
+		},
+		{
+			"path": "../media"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../templates"
+		}
+	]
+}

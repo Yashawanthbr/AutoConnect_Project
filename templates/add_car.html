@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Car | AutoDeal</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            margin: 0; padding: 40px 20px; 
+        }
+        .form-container { 
+            max-width: 800px; margin: 0 auto; background: white; 
+            padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 30px; text-transform: uppercase; }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #34495e; }
+        input, select, textarea { 
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; 
+            box-sizing: border-box; font-size: 1em; 
+        }
+        textarea { height: 100px; resize: none; }
+        
+        .full-width { grid-column: 1 / -1; }
+        
+        .btn-submit { 
+            width: 100%; background: #27ae60; color: white; border: none; padding: 15px; 
+            border-radius: 8px; font-size: 1.1em; font-weight: bold; cursor: pointer; 
+            margin-top: 20px; transition: background 0.3s; 
+        }
+        .btn-submit:hover { background: #219150; }
+        
+        .back-link { display: block; text-align: center; margin-top: 20px; color: #7f8c8d; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>🚘 Post a New Car Listing</h2>
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 15px; margin-bottom: 20px; border-radius: 8px; text-align: center; font-weight: bold;
+                {% if message.tags == 'error' %}background-color: #fadbd8; color: #e74c3c; border: 1px solid #e74c3c;
+                {% elif message.tags == 'success' %}background-color: #eafaf1; color: #27ae60; border: 1px solid #27ae60;
+                {% else %}background-color: #d6eaf8; color: #2980b9; border: 1px solid #2980b9;{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Car Name</label>
+                <input type="text" name="name" placeholder="e.g. Toyota Fortuner" required>
+            </div>
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" name="price" placeholder="Enter amount" required>
+            </div>
+
+            <div class="form-group">
+                <label>Chassis Number</label>
+                <input type="text" name="chassis_number" placeholder="17-digit VIN" maxlength="17" required>
+            </div>
+            <div class="form-group">
+                <label>Registration Number</label>
+                <input type="text" name="registration_number" placeholder="e.g. KA-01-AB-1234" required>
+            </div>
+
+            <div class="form-group">
+                <label>Original Purchase Date</label>
+                <input type="date" name="purchase_date" required>
+            </div>
+            <div class="form-group">
+                <label>Kilometers Driven</label>
+                <input type="number" name="kms_driven" placeholder="Total KM" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}">{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Fuel Type</label>
+                <select name="fuel_type" required>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Electric">Electric</option>
+                    <option value="CNG">CNG</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Car Color</label>
+                <input type="text" name="color" placeholder="e.g. Pearl White" required>
+            </div>
+            <div class="form-group">
+                <label>Car Image</label>
+                <input type="file" name="image" accept="image/*" required>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px dashed #bdc3c7; margin-top: 15px; margin-bottom: 15px;">
+            <p style="margin-top: 0; font-weight: bold; color: #2c3e50;">📸 Upload Extra Angles (Optional)</p>
+            
+            <label style="font-size: 0.9em;">Side View:</label>
+            <input type="file" name="image2" accept="image/*" style="width: 100%; margin-bottom: 10px;">
+
+            <label style="font-size: 0.9em;">Rear View:</label>
+            <input type="file" name="image3" accept="image/*" style="width: 100%; margin-bottom: 10px;">
+
+            <label style="font-size: 0.9em;">Interior:</label>
+            <input type="file" name="image4" accept="image/*" style="width: 100%; margin-bottom: 10px;">
+
+            <label style="font-size: 0.9em;">Engine/Dashboard:</label>
+            <input type="file" name="image5" accept="image/*" style="width: 100%;">
+        </div>
+
+            <div class="form-group full-width">
+                <label>Description & Features</label>
+                <textarea name="description" placeholder="Describe the car's condition, service history, etc."></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">🚀 Launch Listing</button>
+    </form>
+
+    <a href="{% url 'dashboard' %}" class="back-link">Cancel and go back</a>
+</div>
+
+</body>
+</html>

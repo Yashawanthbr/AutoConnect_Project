@@ -1,0 +1,30 @@
+databases:
+  - name: autoconnect-db
+    plan: free
+    databaseName: autoconnect
+    user: autoconnect
+
+services:
+  - type: web
+    name: autoconnect
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn car_dealership_management.wsgi:application --bind 0.0.0.0:$PORT --workers ${WEB_CONCURRENCY:-4} --log-file -
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: autoconnect-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: SECURE_SSL_REDIRECT
+        value: "True"
+      - key: ENABLE_HSTS
+        value: "True"
+      - key: WEB_CONCURRENCY
+        value: "4"
+      - key: PYTHON_VERSION
+        value: "3.14.3"

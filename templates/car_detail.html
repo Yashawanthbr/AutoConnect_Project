@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ car.name }} - Details</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; margin: 0; padding: 40px 20px; color: #333; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); display: flex; flex-wrap: wrap; overflow: hidden; }
+        
+        /* Left Side: Image */
+        .image-section { flex: 1; min-width: 300px; background: #eee; }
+        .image-section img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .no-image { height: 400px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 1.2em; }
+        
+        /* Right Side: Details */
+        .details-section { flex: 1; min-width: 300px; padding: 40px; display: flex; flex-direction: column; }
+        h1 { margin: 0 0 10px 0; color: #2c3e50; font-size: 2.5em; }
+        .price { color: #27ae60; font-size: 2em; font-weight: bold; margin: 0 0 20px 0; }
+        
+        .specs-box { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e9ecef; }
+        .specs-box p { margin: 8px 0; font-size: 1.1em; }
+        
+        .description { line-height: 1.6; color: #555; margin-bottom: 30px; }
+        
+        /* Seller Card */
+        .seller-card { background: #eaf2f8; padding: 20px; border-radius: 8px; border-left: 5px solid #3498db; margin-bottom: 20px; }
+        .seller-card h3 { margin: 0 0 10px 0; color: #2980b9; }
+        .seller-card p { margin: 5px 0; font-size: 1.1em; font-weight: bold; }
+        
+        /* Buttons */
+        .btn-group { display: flex; gap: 15px; margin-top: 20px; }
+        .btn { flex: 1; text-align: center; padding: 15px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 1.1em; transition: background 0.3s; }
+        .btn-back { background: #95a5a6; color: white; }
+        .btn-back:hover { background: #7f8c8d; }
+        .btn-wishlist { background: #e74c3c; color: white; }
+        .btn-wishlist:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+
+<div class="image-section">
+    
+        {% if car.image %}
+           <div class="container" style="max-width: 800px; margin: 0 auto; padding: 20px;">
+                
+                <div class="main-image-stage" style="width: 100%; height: 450px; background: #f1f2f6; border-radius: 12px; overflow: hidden; border: 1px solid #dcdde1; margin-bottom: 15px;">
+                    <img id="featured-image" src="{{ car.image.url }}" alt="{{ car.name }}" 
+     style="width: 100%; height: 100%; object-fit: contain; background: #2c3e50;">
+                </div>
+
+
+               <div class="thumbnail-row" style="display: flex; gap: 12px; margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 8px; border: 1px solid #eee;">
+
+                    <img src="{{ car.image.url }}" class="thumb-img" onclick="swapImage(this.src)" 
+                         style="width: 100px; height: 70px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #3498db;">
+
+                    {% if car.image2 %}<img src="{{ car.image2.url }}" class="thumb-img" onclick="swapImage(this.src)" style="width: 100px; height: 70px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #ccc;">{% endif %}
+                    {% if car.image3 %}<img src="{{ car.image3.url }}" class="thumb-img" onclick="swapImage(this.src)" style="width: 100px; height: 70px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #ccc;">{% endif %}
+                    {% if car.image4 %}<img src="{{ car.image4.url }}" class="thumb-img" onclick="swapImage(this.src)" style="width: 100px; height: 70px; border-radius: 6px; cursor: pointer; border: 1px solid #ccc;">{% endif %}
+                    {% if car.image5 %}<img src="{{ car.image5.url }}" class="thumb-img" onclick="swapImage(this.src)" style="width: 100px; height: 70px; border-radius: 6px; cursor: pointer; border: 1px solid #ccc;">{% endif %}
+                </div>
+            </div>
+
+            <script>
+                function swapImage(newSrc) {
+                    document.getElementById('featured-image').src = newSrc;
+                    let thumbs = document.querySelectorAll('.thumb-img');
+                    thumbs.forEach(img => { img.style.border = "1px solid #ccc"; });
+                    event.target.style.border = "2px solid #3498db";
+                }
+            </script>
+
+        {% else %}
+            <div class="no-image" style="background:#f1f2f6; height:300px; display:flex; align-items:center; justify-content:center; border-radius: 12px;">
+                No Image Available
+            </div>
+        {% endif %}
+
+    </div> ```
+
+
+        <div class="details-section" margin: 0 auto;>
+            <h1>{{ car.name }}</h1>
+            <p class="price">₹{{ car.price }}</p>
+
+            <div class="specs-box">
+                <p><strong>Category:</strong> {{ car.category.name }}</p>
+                <p><strong>Color:</strong> {{ car.color }}</p>
+                <p><strong>Fuel Type:</strong> {{ car.fuel_type }}</p>
+                <p><strong>Listed On:</strong> {{ car.created_at|date:"F j, Y" }}</p>
+                <p><strong>Registration No:</strong> {{ car.registration_number|default:"N/A" }}</p>
+                <p><strong>Purchase Date:</strong> {{ car.purchase_date|date:"F d, Y"|default:"N/A" }}</p>
+                <p><strong>KMs Driven:</strong> {{ car.kms_driven|default:"0" }} km</p>
+                <p><strong>Location:</strong> {{ car.location|default:"Not specified" }}</p>
+            </div>
+            
+            <div class="description">
+                <strong>Description:</strong><br>
+                {{ car.description }}
+            </div>
+
+       
+                   <div style="max-width: 600px; background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #dcdde1; margin-bottom: 20px; margin-top: 20px;">
+    
+    <h4 style="margin-top: 0; color: #2c3e50;">Message Seller </h4>
+
+   {% if user.is_authenticated %}
+    {% if user != car.seller %}
+        <a href="{% url 'chat_room' car.id car.seller.id %}" 
+   style="display: inline-block; background-color: #6f42c1; color: white; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+   Open Chat with Seller
+</a>
+    {% else %}
+        <p style="color: #888; font-style: italic; margin-top: 10px;">This is your listing.</p>
+    {% endif %}
+{% else %}
+    <p style="margin-top: 15px;">
+        <a href="{% url 'login' %}" style="color: #6f42c1; font-weight: bold; text-decoration: underline;">Login</a> to chat with the seller.
+    </p>
+{% endif %}
+    
+
+
+                <p>👤 {{ car.seller.username }}</p>
+                
+                <p style="color: #f39c12; font-size: 1.2em; margin: 5px 0;">
+                    ⭐ {{ avg_rating }} / 5.0 
+                    <span style="font-size: 0.8em; color: #7f8c8d;">({{ seller_reviews.count }} reviews)</span>
+                </p>
+
+                <p>✉️ 
+                {% if car.seller.email %}
+                    <a href="mailto:{{ car.seller.email }}" style="color: #3498db; font-weight: bold; text-decoration: none;">{{ car.seller.email }}</a>
+                {% else %}
+                    <span style="color: #7f8c8d; font-style: italic;">No email provided</span>
+                {% endif %}
+                </p>
+
+                {% if user.is_authenticated and user != car.seller %}
+                    <div style="max-width: 600px; background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #dcdde1; margin-bottom: 20px;">
+    
+    <h4 style="margin-top: 0; color: #2c3e50;">⭐ Leave a Review</h4>
+    
+
+                        <form method="POST" action="{% url 'add_review' car.seller.id %}">
+                            {% csrf_token %}
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <select name="rating" required style="padding: 8px; border-radius: 4px; border: 1px solid #ccc; outline: none;">
+                                    <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                                    <option value="4">⭐⭐⭐⭐ (4)</option>
+                                    <option value="3">⭐⭐⭐ (3)</option>
+                                    <option value="2">⭐⭐ (2)</option>
+                                    <option value="1">⭐ (1)</option>
+                                </select>
+                            </div>
+                            <input type="text" name="comment" placeholder="Write a short comment..." required style="width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box; outline: none;">
+                            <button type="submit" style="background: #27ae60; color: white; border: none; padding: 8px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%;">Submit Review</button>
+                        </form>
+                    </div>
+                {% endif %}
+                
+                {% if seller_reviews %}
+                    <div style="margin-top: 15px; max-height: 150px; overflow-y: auto; font-size: 0.9em; background: #fff; padding: 10px; border-radius: 4px; border: 1px solid #e0e0e0;">
+                        {% for review in seller_reviews %}
+                            <div style="margin-bottom: 8px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+                                <strong style="color: #2980b9;">{{ review.reviewer.username }}</strong> rated it ⭐{{ review.rating }}<br>
+                                <span style="color: #555;">"{{ review.comment }}"</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="emi-calculator-box" style="max-width: 600px; background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #dcdde1; margin-top: 20px;">
+    
+    <h4 style="margin-top: 0; color: #2c3e50;">📊 Estimated EMI Calculator</h4>
+
+                
+                <p style="margin-bottom: 5px;"><strong>Loan Amount (₹):</strong></p>
+                <input type="number" id="loanAmount" value="{{ car.price }}" style="width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                
+                <p style="margin-bottom: 5px;"><strong>Interest Rate (% p.a.):</strong></p>
+                <input type="number" id="interestRate" value="9.5" step="0.1" style="width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                
+                <p style="margin-bottom: 5px;"><strong>Loan Tenure: <span id="tenureLabel" style="color: #2980b9; font-weight: bold;">5 Years</span></strong></p>
+                <input type="range" id="loanTenure" min="1" max="7" value="5" style="width: 100%; margin-bottom: 10px;">
+                
+                <h2 style="text-align: center; color: #2c3e50; margin-top: 15px; font-size: 2em;">
+                    ₹<span id="emiResult">0</span> <span style="font-size: 0.4em; color: #7f8c8d;">/ month</span>
+                </h2>
+            </div>
+
+
+            <div style="display: flex; gap: 15px; max-width: 600px; margin-bottom: 40px; flex-wrap: wrap;">
+            <div class="btn-group">
+                <a href="{% url 'home' %}" class="btn btn-back">← Back to Showroom</a>
+                
+               {% if user.is_authenticated %}
+            <a href="{% url 'toggle_wishlist' car.id %}" class="btn btn-wishlist">
+                {% if car in user.profile.wishlist.all %}
+                    ❤️ Remove from Wishlist
+                {% else %}
+                    🤍 Add to Wishlist
+                {% endif %}
+            </a>
+        {% endif %}
+            </div>
+         </div>
+
+
+            <div style="margin-top: 30px; border-top: 1px solid #ccc; padding-top: 15px; text-align: center;">
+                
+                <button type="button" id="showReportForm" onclick="document.getElementById('reportForm').style.display='block'; this.style.display='none';" style="background: none; border: none; color: #e74c3c; font-weight: bold; cursor: pointer; text-decoration: underline; font-size: 1em;">
+                    🚩 Report this Ad
+                </button>
+
+                <form id="reportForm" method="POST" action="{% url 'report_car' car.id %}" style="display: none; margin-top: 15px; background: #fff; padding: 15px; border-radius: 6px; border: 1px solid #e74c3c; text-align: left;">
+                    {% csrf_token %}
+                    <p style="margin: 0 0 10px 0; font-weight: bold; color: #c0392b;">Why are you reporting this car?</p>
+                    
+                    <select name="reason" required style="width: 100%; padding: 8px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #ccc; font-size: 1em; outline: none; box-sizing: border-box;">
+                        <option value="">-- Select a reason --</option>
+                        <option value="Fake or misleading information">Fake or misleading information</option>
+                        <option value="Suspicious pricing">Suspicious pricing</option>
+                        <option value="Inappropriate content">Inappropriate content</option>
+                        <option value="Seller is unresponsive/scam">Seller is unresponsive/scam</option>
+                    </select>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" style="flex: 1; background: #e74c3c; color: white; padding: 10px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Submit Report</button>
+                        
+                        <button type="button" onclick="document.getElementById('reportForm').style.display='none'; document.getElementById('showReportForm').style.display='inline-block';" style="flex: 1; background: #95a5a6; color: white; padding: 10px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function calculateEMI() {
+            let P = parseFloat(document.getElementById('loanAmount').value);
+            let annualRate = parseFloat(document.getElementById('interestRate').value);
+            let years = parseInt(document.getElementById('loanTenure').value);
+            
+            document.getElementById('tenureLabel').innerText = years + (years === 1 ? " Year" : " Years");
+            
+            if (!P || !annualRate || !years) {
+                document.getElementById('emiResult').innerText = "0";
+                return;
+            }
+            
+            let r = annualRate / 12 / 100; 
+            let n = years * 12; 
+            
+            let emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            document.getElementById('emiResult').innerText = Math.round(emi).toLocaleString('en-IN');
+        }
+
+        document.getElementById('loanAmount').addEventListener('input', calculateEMI);
+        document.getElementById('interestRate').addEventListener('input', calculateEMI);
+        document.getElementById('loanTenure').addEventListener('input', calculateEMI);
+        window.onload = calculateEMI;
+    </script>
+</body>
+</html>

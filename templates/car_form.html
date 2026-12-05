@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | AutoConnect{% endblock %}
+
+{% block content %}
+<section class="container section-block narrow">
+    <div class="section-heading split">
+        <div>
+            <p class="eyebrow">{% if mode == 'edit' %}Listing maintenance{% else %}Seller onboarding{% endif %}</p>
+            <h1>{{ page_title }}</h1>
+        </div>
+        <a href="{% url 'dashboard' %}" class="button ghost">Back to dashboard</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="surface-panel form-stack">
+        {% csrf_token %}
+        <datalist id="city-options">
+            {% for city in city_choices %}
+                <option value="{{ city }}"></option>
+            {% endfor %}
+        </datalist>
+
+        {% if form.non_field_errors %}
+            <div class="field-errors">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="field-grid">
+            <div class="field">
+                <label for="{{ form.name.id_for_label }}">Car model</label>
+                {{ form.name }}
+                {% for error in form.name.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.category.id_for_label }}">Category</label>
+                {{ form.category }}
+                {% for error in form.category.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.price.id_for_label }}">Price</label>
+                {{ form.price }}
+                {% for error in form.price.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.fuel_type.id_for_label }}">Fuel type</label>
+                {{ form.fuel_type }}
+                {% for error in form.fuel_type.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.color.id_for_label }}">Colour</label>
+                {{ form.color }}
+                {% for error in form.color.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.location.id_for_label }}">Location</label>
+                {{ form.location }}
+                <p class="helper-text">Leave blank to use your saved location from the session.</p>
+                {% for error in form.location.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.chassis_number.id_for_label }}">Chassis number</label>
+                {{ form.chassis_number }}
+                {% for error in form.chassis_number.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.registration_number.id_for_label }}">Registration number</label>
+                {{ form.registration_number }}
+                {% for error in form.registration_number.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.purchase_date.id_for_label }}">Purchase date</label>
+                {{ form.purchase_date }}
+                {% for error in form.purchase_date.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.kms_driven.id_for_label }}">Kilometres driven</label>
+                {{ form.kms_driven }}
+                {% for error in form.kms_driven.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field full">
+                <label for="{{ form.description.id_for_label }}">Description</label>
+                {{ form.description }}
+                {% for error in form.description.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.image.id_for_label }}">Main image</label>
+                {{ form.image }}
+                {% if car and car.image %}<p class="helper-text">Current file: {{ car.image.name }}</p>{% endif %}
+                {% for error in form.image.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.image2.id_for_label }}">Extra image 1</label>
+                {{ form.image2 }}
+                {% if car and car.image2 %}<p class="helper-text">Current file: {{ car.image2.name }}</p>{% endif %}
+                {% for error in form.image2.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.image3.id_for_label }}">Extra image 2</label>
+                {{ form.image3 }}
+                {% if car and car.image3 %}<p class="helper-text">Current file: {{ car.image3.name }}</p>{% endif %}
+                {% for error in form.image3.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.image4.id_for_label }}">Extra image 3</label>
+                {{ form.image4 }}
+                {% if car and car.image4 %}<p class="helper-text">Current file: {{ car.image4.name }}</p>{% endif %}
+                {% for error in form.image4.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                <label for="{{ form.image5.id_for_label }}">Extra image 4</label>
+                {{ form.image5 }}
+                {% if car and car.image5 %}<p class="helper-text">Current file: {{ car.image5.name }}</p>{% endif %}
+                {% for error in form.image5.errors %}<p class="field-errors">{{ error }}</p>{% endfor %}
+            </div>
+        </div>
+
+        {% if car %}
+            <div class="mini-card">
+                <span>Current moderation status</span>
+                <strong>{{ car.status }}</strong>
+                <p class="muted">Edits resubmit the listing for review unless the car is already marked sold.</p>
+            </div>
+        {% endif %}
+
+        <div class="card-actions wrap">
+            <button type="submit" class="button">{{ submit_label }}</button>
+            <a href="{% url 'dashboard' %}" class="button secondary">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

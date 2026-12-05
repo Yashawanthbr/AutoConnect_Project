@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="max-width: 600px; margin-top: 30px; margin-bottom: 30px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <div style="background: #fdfdfd; border-radius: 20px; overflow: hidden; height: 80vh; display: flex; flex-direction: column; border: 1px solid #ddd; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+        
+        <div style="background: #075e54; color: white; padding: 15px 20px; display: flex; align-items: center; gap: 15px;">
+            <div style="background: #128c7e; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid #fff; color: white;">
+                {{ other_user.username|first|upper }}
+            </div>
+            <div style="flex-grow: 1;">
+                <h5 style="margin: 0; font-weight: bold; color: white;">{{ other_user.username }}</h5>
+                <small style="color: #dcf8c6;">Car: {{ car.name }}</small>
+            </div>
+            <a href="{% url 'inbox' %}" style="color: white; text-decoration: none; font-size: 1.5em; font-weight: bold;">&times;</a>
+        </div>
+
+        <div id="chat-box" style="background-color: #e5ddd5; background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+            
+            {% for msg in messages %}
+                {% if msg.sender == request.user %}
+                    <div style="align-self: flex-end; max-width: 80%;">
+                        <div style="background: #dcf8c6; color: #111; padding: 10px 15px; border-radius: 12px 0 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,0.1); font-size: 15px; border: 1px solid #c8e6b9;">
+                            {{ msg.content }}
+                            <div style="text-align: right; font-size: 10px; color: #666; margin-top: 4px;">{{ msg.timestamp|time:"H:i" }} ✓✓</div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div style="align-self: flex-start; max-width: 80%;">
+                        <div style="background: #ffffff; color: #111; padding: 10px 15px; border-radius: 0 12px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,0.1); font-size: 15px; border: 1px solid #eee;">
+                            {{ msg.content }}
+                            <div style="text-align: left; font-size: 10px; color: #888; margin-top: 4px;">{{ msg.timestamp|time:"H:i" }}</div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <div style="text-align: center; color: #555; background: rgba(255,255,255,0.8); padding: 10px; border-radius: 10px; width: 220px; margin: 20px auto; font-size: 0.9em; border: 1px solid #ccc;">
+                    🔒 Start your conversation now.
+                </div>
+            {% endfor %}
+        </div>
+
+        <div style="background: #f0f0f0; padding: 12px 15px; border-top: 1px solid #ddd;">
+            <form method="POST" style="display: flex; align-items: center; gap: 10px; margin-bottom: 0;">
+                {% csrf_token %}
+                <input type="text" name="content" placeholder="Type a message..." required autocomplete="off"
+                       style="flex-grow: 1; border: 1px solid #ccc; padding: 12px 20px; border-radius: 25px; outline: none; font-size: 15px; color: #000; background: #fff;">
+                
+                <button type="submit" style="background: #008f68; color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                    <span style="font-size: 1.2em;">➤</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Keep the scroll at the bottom so the newest message is always visible
+    var chatBox = document.getElementById('chat-box');
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+{% endblock %}

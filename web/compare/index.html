@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Cars | AutoConnect</title>
+    <meta name="description" content="Compare shortlisted cars side by side across price, fuel, transmission, ownership, and comfort features.">
+    <meta name="theme-color" content="#0b0f1a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page="compare">
+    <div data-app-header></div>
+    <div class="container flash-stack" data-flash-stack hidden></div>
+
+    <main class="page-main">
+        <section class="container section-block">
+            <div class="section-heading split">
+                <div>
+                    <p class="eyebrow">Vehicle analysis</p>
+                    <h1>Compare shortlisted cars</h1>
+                </div>
+                <div class="card-actions wrap">
+                    <a href="/" class="button ghost">Back to marketplace</a>
+                    <button type="button" class="button secondary" data-clear-compare>Clear compare</button>
+                </div>
+            </div>
+
+            <p class="section-text" data-compare-summary-page>Choose at least two cars from the marketplace to start a side-by-side review.</p>
+            <div class="compare-grid" data-compare-grid></div>
+        </section>
+    </main>
+
+    <div data-app-footer></div>
+    <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

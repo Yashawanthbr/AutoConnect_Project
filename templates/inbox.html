@@ -1,0 +1,36 @@
+
+
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="max-width: 800px; margin-top: 40px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <h2 style="color: #fff; margin-bottom: 25px; font-weight: 600;">📩 Recent Inquiries</h2>
+    
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+        {% for msg in received_messages %}
+            <a href="{% url 'chat_room' msg.car.id msg.sender.id %}" style="text-decoration: none; transition: transform 0.2s;">
+                <div style="background: #2c3e50; border: 1px solid #34495e; border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: space-between; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="background: #3498db; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2em;">
+                            {{ msg.sender.username|first|upper }}
+                        </div>
+                        <div>
+                            <div style="font-weight: bold; font-size: 1.1em; color: #ecf0f1;">{{ msg.sender.username }}</div>
+                            <div style="font-size: 0.9em; color: #bdc3c7;">Regarding: <strong>{{ msg.car.name }}</strong></div>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.8em; color: #95a5a6; margin-bottom: 5px;">{{ msg.timestamp|date:"D, d M" }}</div>
+                        <span style="background: #27ae60; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold;">View Chat</span>
+                    </div>
+                </div>
+            </a>
+        {% empty %}
+            <div style="text-align: center; padding: 50px; background: #2c3e50; border-radius: 12px; color: #bdc3c7;">
+                <h3>No messages yet</h3>
+                <p>When buyers contact you, their messages will appear here.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

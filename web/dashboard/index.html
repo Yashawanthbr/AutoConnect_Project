@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AutoConnect</title>
+    <meta name="description" content="Review local buyer profile data, seller drafts, inquiry activity, shortlist counts, and compare progress from one dashboard.">
+    <meta name="theme-color" content="#0b0f1a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page="dashboard">
+    <div data-app-header></div>
+    <div class="container flash-stack" data-flash-stack hidden></div>
+
+    <main class="page-main">
+        <section class="container section-block">
+            <div class="section-heading split">
+                <div>
+                    <p class="eyebrow">Workspace analytics</p>
+                    <h1>Your local operations dashboard</h1>
+                </div>
+                <div class="card-actions wrap">
+                    <a href="/sell/" class="button">Create listing</a>
+                    <a href="/" class="button ghost">Open marketplace</a>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span>Shortlisted cars</span>
+                    <strong data-dashboard-metric="shortlist">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Cars in compare</span>
+                    <strong data-dashboard-metric="compare">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Saved drafts</span>
+                    <strong data-dashboard-metric="drafts">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Buyer inquiries</span>
+                    <strong data-dashboard-metric="inquiries">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Preferred city</span>
+                    <strong data-dashboard-metric="city">Not set</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Workspace role</span>
+                    <strong data-dashboard-metric="role">Buyer</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="container split-grid section-block">
+            <div class="surface-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">Profile summary</p>
+                    <h2>Current local workspace</h2>
+                </div>
+                <div data-dashboard-profile></div>
+            </div>
+
+            <div class="surface-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">Category mix</p>
+                    <h2>Seller draft portfolio</h2>
+                </div>
+                <div class="progress-list" data-category-breakdown></div>
+            </div>
+        </section>
+
+        <section class="container split-grid section-block">
+            <div class="surface-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">Inquiry stream</p>
+                    <h2>Recent buyer requests</h2>
+                </div>
+                <div class="review-list" data-dashboard-inquiries></div>
+            </div>
+
+            <div class="stack-column">
+                <div class="surface-panel">
+                    <div class="section-heading">
+                        <p class="eyebrow">Drafts</p>
+                        <h2>Latest seller drafts</h2>
+                    </div>
+                    <div class="message-list" data-dashboard-drafts></div>
+                </div>
+
+                <div class="surface-panel">
+                    <div class="section-heading">
+                        <p class="eyebrow">Shortlist</p>
+                        <h2>Return to saved cars</h2>
+                    </div>
+                    <div class="message-list" data-dashboard-shortlist></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div data-app-footer></div>
+    <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>
